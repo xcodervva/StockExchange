@@ -1,0 +1,2 @@
+# StockExchange
+Testtask for CoinLoan
