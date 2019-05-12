@@ -82,3 +82,5 @@ dist
 
 # Service worker
 sw.*
+# next.js build output
+.next
