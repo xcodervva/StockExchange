@@ -1,14 +1,24 @@
 import Vue from 'vue';
 import Vuex from 'vuex';
-import * as actions from './actions/index';
-import * as getters from './getters/index';
-import * as mutations from './mutations/index';
+import { Decimal } from 'decimal.js';
+import * as actions from './actions';
+import * as getters from './getters';
+import * as mutations from './mutations';
 
 Vue.use(Vuex);
 
-export const store = () => ({
-  state: {},
+const state = () => ({
+  usbCurrency: new Decimal(0.0).toFixed(2),
+  euroCurrency: new Decimal(0.0).toFixed(2),
+  gbpCurrency: new Decimal(0.0).toFixed(2),
+  rubCurrency: new Decimal(0.0).toFixed(2),
+  hrvCurrency: new Decimal(0.0).toFixed(2),
+  budgets: []
+});
+
+export default {
+  state,
   actions,
   getters,
   mutations
-});
+};
