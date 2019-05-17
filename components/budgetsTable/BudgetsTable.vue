@@ -46,8 +46,10 @@ export default {
     this.receiveBudgets();
   },
   methods: {
-    ...mapActions(['createBudgets', 'receiveBudgets']),
-    erase(ind) {}
+    ...mapActions(['createBudgets', 'deleteSelectedBudget', 'receiveBudgets']),
+    erase(ind) {
+      this.deleteSelectedBudget(ind);
+    }
   }
 };
 </script>
