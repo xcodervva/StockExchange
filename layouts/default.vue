@@ -4,11 +4,7 @@
 </template>
 
 <script>
-export default {
-  created() {
-    this.$router.replace({ path: '/budgets' });
-  }
-};
+export default {};
 </script>
 
 <style lang="scss" scoped>

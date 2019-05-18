@@ -1,3 +1,4 @@
+// const hooks = require('./hooks');
 const pkg = require('./package');
 
 module.exports = {
@@ -45,6 +46,13 @@ module.exports = {
     // See https://github.com/nuxt-community/axios-module#options
   },
 
+  // router: {
+  //   base: '/budgets/'
+  // },
+  // hooks: hooks(this),
+  router: {
+    middleware: 'redirectedToBudgets'
+  },
   /*
    ** Build configuration
    */
