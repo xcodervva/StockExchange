@@ -1,5 +1,5 @@
 export default function({ route, redirect }) {
-  if (route.fullPath === '/' || route.matched.length === 0) {
+  if (route.fullPath === '/') {
     return redirect('/budgets');
   }
 }

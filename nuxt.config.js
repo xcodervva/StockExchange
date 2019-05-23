@@ -45,11 +45,6 @@ module.exports = {
   axios: {
     // See https://github.com/nuxt-community/axios-module#options
   },
-
-  // router: {
-  //   base: '/budgets/'
-  // },
-  // hooks: hooks(this),
   router: {
     middleware: 'redirectedToBudgets'
   },

@@ -28,8 +28,11 @@ export default {
   computed: {
     ...mapGetters(['getBudgets'])
   },
+  created() {
+    this.setCurrencies();
+  },
   methods: {
-    ...mapActions(['loadData']),
+    ...mapActions(['setCurrencies']),
     closeForm(data) {
       this.showAdding = data;
       this.showBudgets = !data;

@@ -1,0 +1,6 @@
+export const SET_SINGLE_TRANSACTION = (state, payload) => {
+  const { currentTransactions } = state;
+  const { currency, name, summ } = payload;
+  currentTransactions.push({ currency, name, summ });
+  state.currentTransactions = currentTransactions;
+};

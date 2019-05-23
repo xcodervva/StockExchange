@@ -36,7 +36,7 @@ export default {
     selectedCurrency: ''
   }),
   methods: {
-    ...mapActions(['createBudget', 'loadData']),
+    ...mapActions(['setBudget', 'setCurrencies']),
     addNewBudget(ind) {
       this.currencyArray.forEach((item, i) => {
         if (i === ind) {
@@ -53,15 +53,20 @@ export default {
       this.$emit('cancel', this.closeForm);
     },
     saveData(e) {
+      // eslint-disable-next-line
+      let withoutComma;
+      if (e.target.summ.value.search(',') !== -1) {
+        withoutComma = e.target.limit.value.replace(/,/g, '.');
+      }
       const newBudget = {
         name: e.target.name.value,
         currency: e.target.currency.value,
-        limit: e.target.limit.value
+        limit: withoutComma
       };
       this.showAdding = !this.showAdding;
       this.$emit('saveData', this.closeForm);
-      this.loadData();
-      this.createBudget(newBudget);
+      this.setBudget(newBudget);
+      this.setCurrencies();
     }
   }
 };

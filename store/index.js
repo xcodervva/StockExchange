@@ -8,12 +8,14 @@ import * as mutations from './mutations';
 Vue.use(Vuex);
 
 const state = () => ({
-  usbCurrency: new Decimal(0.0).toFixed(2),
-  euroCurrency: new Decimal(0.0).toFixed(2),
-  gbpCurrency: new Decimal(0.0).toFixed(2),
-  rubCurrency: new Decimal(0.0).toFixed(2),
-  hrvCurrency: new Decimal(0.0).toFixed(2),
-  budgets: []
+  USD: new Decimal(0.0).toFixed(2),
+  EURO: new Decimal(0.0).toFixed(2),
+  GBP: new Decimal(0.0).toFixed(2),
+  RUB: new Decimal(0.0).toFixed(2),
+  HRV: new Decimal(0.0).toFixed(2),
+  budgets: [],
+  currentBudgetId: 0,
+  currentTransactions: []
 });
 
 export default {

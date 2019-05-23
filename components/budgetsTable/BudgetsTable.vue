@@ -7,7 +7,7 @@
                         div(:class='"data" + (i+1)') {{ item }}
             tbody.table__tbody
                 tr.table__tbody_row(v-for="(item, i) in getBudgets" :key="i")
-                  td.name {{ item.name }}
+                  td.name(@click="routeToBudget(i)") {{ item.name }}
                   td.currency {{ item.currency }}
                   td.limit {{ item.limit }}
                   td.remain {{ item.rem_budg }}
@@ -46,9 +46,12 @@ export default {
     this.receiveBudgets();
   },
   methods: {
-    ...mapActions(['createBudgets', 'deleteSelectedBudget', 'receiveBudgets']),
+    ...mapActions(['deleteSelectedBudget', 'receiveBudgets']),
     erase(ind) {
       this.deleteSelectedBudget(ind);
+    },
+    routeToBudget(ind) {
+      this.$router.push(`budgets/${ind}`);
     }
   }
 };
@@ -157,8 +160,12 @@ export default {
           flex-basis: 16.5%;
 
           @include paddin2Margin4Grey;
+
+          cursor: pointer;
         }
         .currency {
+          font-weight: bold;
+
           flex-basis: 8.5%;
 
           @include paddin2Margin4Grey;
@@ -168,27 +175,35 @@ export default {
 
           flex-basis: 12.5%;
 
-          @include paddin2Margin4Grey;
+          color: blue;
         }
         .remain {
           flex-basis: 12.5%;
 
           @include paddin2Margin4Grey;
+
+          color: brown;
         }
         .avg {
           flex-basis: 12.5%;
 
           @include paddin2Margin4Grey;
+
+          color: sandybrown;
         }
         .min {
           flex-basis: 12.5%;
 
           @include paddin2Margin4Grey;
+
+          color: green;
         }
         .max {
           flex-basis: 12.5%;
 
           @include paddin2Margin4Grey;
+
+          color: red;
         }
         .budget-delete {
           @include paddin2Margin4Grey;
