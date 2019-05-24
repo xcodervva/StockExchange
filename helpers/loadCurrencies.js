@@ -34,7 +34,7 @@ export async function getHryvnya(reqString, corsString = '') {
       });
     }
     // eslint-disable-next-line
-    console.log("request = ", request);
+    // console.log("request = ", request);
     return request;
   } catch (err) {
     // eslint-disable-next-line

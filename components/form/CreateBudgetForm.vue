@@ -55,8 +55,10 @@ export default {
     saveData(e) {
       // eslint-disable-next-line
       let withoutComma;
-      if (e.target.summ.value.search(',') !== -1) {
+      if (e.target.limit.value.search(',') !== -1) {
         withoutComma = e.target.limit.value.replace(/,/g, '.');
+      } else {
+        withoutComma = e.target.limit.value;
       }
       const newBudget = {
         name: e.target.name.value,
