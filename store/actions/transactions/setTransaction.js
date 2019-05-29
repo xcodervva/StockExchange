@@ -1,41 +1,55 @@
-import { calcMin } from '../../../helpers/calcMin';
-import { calcMax } from '../../../helpers/calcMax';
-import { calcAvg } from '../../../helpers/calcAvg';
-import { calcRemainingBalance } from '../../../helpers/calcRemainingBalance';
+import { calcMin } from '../../../helpers/calcBudget/calcMin';
+import { calcMax } from '../../../helpers/calcBudget/calcMax';
+import { calcAvg } from '../../../helpers/calcBudget/calcAvg';
+import { calcRemainingBalance } from '../../../helpers/calcBudget/calcRemainingBalance';
+import converter from '../../../helpers/currencyConvertation/currencyConvertation';
 
 export const setTransaction = ({ state, commit }, payload) => {
   commit('SET_SINGLE_TRANSACTION', payload);
 
   // eslint-disable-next-line
-  // console.log(context);
+  console.log(payload);
   const index = Number(state.currentBudgetId);
   const { currency, summ } = payload;
-  const { transactions } = state.budgets[index].transactions;
   // eslint-disable-next-line
-  console.log("index = ", index);
+  let transactions = state.currentTransactions;
   // eslint-disable-next-line
-  console.log("currency = ", currency);
+  // console.log('currency = ', currency);
   const currentBudgetCurrency = state.budgets[index].currency;
   const currentBudgetLimit = state.budgets[index].limit;
   // eslint-disable-next-line
-  console.log("currentBudgetCurrency = ", currentBudgetCurrency);
+  // console.log('currentBudgetCurrency = ', currentBudgetCurrency);
   // eslint-disable-next-line
-  console.log("transactions = ", transactions);
+  // console.log('transactions = ', transactions);
   let minSumm = 0;
   let maxSumm = 0;
   let avgSumm = 0;
   let remBudget = 0;
+  let updatedBudget = {};
   if (currentBudgetCurrency === currency) {
     minSumm = calcMin(transactions);
     maxSumm = calcMax(transactions);
     avgSumm = calcAvg(transactions);
     remBudget = calcRemainingBalance(currentBudgetLimit, summ);
   } else {
-    //
+    // eslint-disable-next-line
+    // console.log('currency = ', currency);
+    const usd = state.getters.getUSD;
+    const euro = state.getters.getEURO;
+    const gbp = state.getters.getGBP;
+    const rub = state.getters.getRUB;
+    const hrv = state.getters.getHRV;
+    // eslint-disable-next-line
+    console.log('usd = ', usd);
+    const rates = { usd, euro, gbp, rub, hrv };
+    const convertedSumm = converter(
+      currentBudgetCurrency,
+      currency,
+      summ,
+      rates
+    );
+    remBudget = calcRemainingBalance(currentBudgetLimit, convertedSumm);
   }
-  state.budgets[index].minSumm = minSumm;
-  state.budgets[index].maxSumm = maxSumm;
-  state.budgets[index].avgSumm = avgSumm;
-  state.budgets[index].remBudget = remBudget;
-  state.budgets[index].transactions = [...transactions];
+  updatedBudget = { minSumm, maxSumm, avgSumm, remBudget };
+  commit('UPDATE_BUDGETS', updatedBudget);
 };

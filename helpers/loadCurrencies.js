@@ -12,8 +12,6 @@ export async function get3Currencies(reqString, corsString = '') {
         mode: 'cors'
       });
     }
-    // eslint-disable-next-line
-    // console.log("request = ", request);
     return request;
   } catch (err) {
     // eslint-disable-next-line
@@ -33,8 +31,6 @@ export async function getHryvnya(reqString, corsString = '') {
         mode: 'cors'
       });
     }
-    // eslint-disable-next-line
-    // console.log("request = ", request);
     return request;
   } catch (err) {
     // eslint-disable-next-line

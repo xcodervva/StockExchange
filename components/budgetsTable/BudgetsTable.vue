@@ -10,7 +10,7 @@
                   td.name(@click="routeToBudget(i)") {{ item.name }}
                   td.currency {{ item.currency }}
                   td.limit {{ item.limit }}
-                  td.remain {{ item.rem_budg }}
+                  td.remain {{ item.remBudget }}
                   td.avg {{ item.avgSumm }}
                   td.min {{ item.minSumm }}
                   td.max {{ item.maxSumm }}

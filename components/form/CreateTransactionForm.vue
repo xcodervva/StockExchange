@@ -60,6 +60,8 @@ export default {
       let withoutComma;
       if (e.target.summ.value.search(',') !== -1) {
         withoutComma = e.target.summ.value.replace(/,/g, '.');
+      } else {
+        withoutComma = e.target.summ.value;
       }
       const newTransactions = {
         name: e.target.name.value,

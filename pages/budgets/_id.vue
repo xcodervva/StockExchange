@@ -9,7 +9,7 @@
         .name Budget limit:
           .name__value {{ item.limit }}
         .name Remaining budget:
-          .name__value {{ item.rem_budg }}
+          .name__value {{ item.remBudget }}
         .name Avarage transaction summ:
           .name__value {{ item.avgSumm }}
         .name Min transaction summ:

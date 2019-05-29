@@ -2,8 +2,9 @@ import { removeTransactionLS } from '../../../helpers/localStorageWorkers/remove
 
 export const DELETE_SELECTED_TRANSACTION = (state, payload) => {
   const { ind: delKey, currentIndex } = payload;
-  const { transactions } = state.budgets[currentIndex];
-  transactions.splice(delKey, 1);
-  state.budgets[currentIndex].transactions = transactions;
+
+  state.budgets[currentIndex].transactions.splice(delKey, 1);
+  state.currentTransactions.splice(delKey, 1);
+
   removeTransactionLS(state.budgets, payload);
 };
