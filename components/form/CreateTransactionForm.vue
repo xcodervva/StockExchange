@@ -66,7 +66,7 @@ export default {
       const newTransactions = {
         name: e.target.name.value,
         currency: e.target.currency.value,
-        summ: withoutComma
+        summ: Number(withoutComma)
       };
       this.showAdding = !this.showAdding;
       this.$emit('saveTransaction', this.closeTransactionForm);

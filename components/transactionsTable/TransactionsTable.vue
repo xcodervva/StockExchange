@@ -40,13 +40,15 @@ export default {
   created() {
     this.currentBudgetId(this.$route.params.id);
     this.loadSelectedTransactions(this.$route.params.id);
+    this.setCurrenciesBeforeTrans();
   },
   methods: {
     ...mapActions([
       'currentBudgetId',
       'deleteSelectedTransaction',
       'loadSelectedTransactions',
-      'receiveTransactions'
+      'receiveTransactions',
+      'setCurrenciesBeforeTrans'
     ]),
     eraseTransaction(ind) {
       const currentIndex = this.currentBudgetById;

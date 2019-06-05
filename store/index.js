@@ -15,7 +15,8 @@ const state = () => ({
   HRV: new Decimal(0.0).toFixed(2),
   budgets: [],
   currentBudgetId: 0,
-  currentTransactions: []
+  currentTransactions: [],
+  recalcTransactions: []
 });
 
 export default {

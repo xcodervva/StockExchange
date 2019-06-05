@@ -1,1 +1,1 @@
-export const getRUB = ({ RUB }) => RUB;
+export const getRUB = state => state.RUB;

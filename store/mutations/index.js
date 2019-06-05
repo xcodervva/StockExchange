@@ -11,3 +11,4 @@ export * from './transactions/setTransaction';
 export * from './transactions/deleteSelectedTransaction';
 export * from './transactions/loadSelectedTransactions';
 export * from './transactions/setSingleTransaction';
+export * from './transactions/recalcTransactions';

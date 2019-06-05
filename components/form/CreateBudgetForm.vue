@@ -63,7 +63,7 @@ export default {
       const newBudget = {
         name: e.target.name.value,
         currency: e.target.currency.value,
-        limit: withoutComma
+        limit: Number(withoutComma)
       };
       this.showAdding = !this.showAdding;
       this.$emit('saveData', this.closeForm);

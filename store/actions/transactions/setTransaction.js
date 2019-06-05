@@ -2,13 +2,13 @@ import { calcMin } from '../../../helpers/calcBudget/calcMin';
 import { calcMax } from '../../../helpers/calcBudget/calcMax';
 import { calcAvg } from '../../../helpers/calcBudget/calcAvg';
 import { calcRemainingBalance } from '../../../helpers/calcBudget/calcRemainingBalance';
-import converter from '../../../helpers/currencyConvertation/currencyConvertation';
+import { converter } from '../../../helpers/currencyConvertation/currencyConvertation';
 
 export const setTransaction = ({ state, commit }, payload) => {
   commit('SET_SINGLE_TRANSACTION', payload);
 
   // eslint-disable-next-line
-  console.log(payload);
+  // console.log(payload);
   const index = Number(state.currentBudgetId);
   const { currency, summ } = payload;
   // eslint-disable-next-line
@@ -31,23 +31,29 @@ export const setTransaction = ({ state, commit }, payload) => {
     maxSumm = calcMax(transactions);
     avgSumm = calcAvg(transactions);
     remBudget = calcRemainingBalance(currentBudgetLimit, summ);
+    // eslint-disable-next-line
+    console.log('remBudget = ', remBudget);
   } else {
-    // eslint-disable-next-line
-    // console.log('currency = ', currency);
-    const usd = state.getters.getUSD;
-    const euro = state.getters.getEURO;
-    const gbp = state.getters.getGBP;
-    const rub = state.getters.getRUB;
-    const hrv = state.getters.getHRV;
-    // eslint-disable-next-line
-    console.log('usd = ', usd);
-    const rates = { usd, euro, gbp, rub, hrv };
+    const rate = {
+      usd: state.USD,
+      euro: state.EURO,
+      gbp: state.GBP,
+      rub: state.RUB,
+      hrv: state.HRV
+    };
+
     const convertedSumm = converter(
       currentBudgetCurrency,
       currency,
-      summ,
-      rates
+      rate,
+      summ
     );
+
+    commit('RECALC_TRANSACTIONS');
+
+    minSumm = calcMin(state.recalcTransactions);
+    maxSumm = calcMax(state.recalcTransactions);
+    avgSumm = calcAvg(state.recalcTransactions);
     remBudget = calcRemainingBalance(currentBudgetLimit, convertedSumm);
   }
   updatedBudget = { minSumm, maxSumm, avgSumm, remBudget };
