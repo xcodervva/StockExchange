@@ -14,10 +14,9 @@ export const RECALC_TRANSACTIONS = (state, payload) => {
     const transCurrency = item.currency;
     // eslint-disable-next-line
     console.log('transCurrency = ', transCurrency);
-    const summ;
     switch (transCurrency) {
       case 'USD':
-        summ = ((Number(item.summ) * rub) / usd).toFixed(2);
+        item.summ = ((Number(item.summ) * rub) / usd).toFixed(2);
         // eslint-disable-next-line
         console.log('item.summ in map = ', item.summ);
         break;
