@@ -9,7 +9,7 @@ localVue.use(Vuex);
 describe('Budget', () => {
   let store;
   let getters;
-  
+
   beforeEach(() => {
     const storeConfig = createStoreConfig();
     store = new Vuex.Store(storeConfig);
@@ -68,40 +68,41 @@ describe('Budget', () => {
 
     wrapper.vm.closeForm();
 
-    //it's very strange, because this.showAdding have to change from true/false,
-    //but in test case I've got undefined
+    // it's very strange, because this.showAdding have to change from true/false,
+    // but in test case I've got undefined
     expect(wrapper.vm.showAdding).toBe(undefined);
     expect(wrapper.vm.showBudgets).toBe(true);
   });
 
   test('negative listenForm', () => {
     const wrapper = shallowMount(Budget, { store, localVue });
-  
+
     const stub = jest.fn();
-  
+
     wrapper.vm.$on('listenForm', stub);
 
     wrapper.vm.listenForm();
-  
+
     expect(wrapper.vm.showAdding).not.toBe(true);
     expect(wrapper.vm.showBudgets).not.toBe(false);
   });
-  
+
   test('positive listenForm', () => {
     const wrapper = shallowMount(Budget, { store, localVue });
-  
+
     const stub = jest.fn();
-  
+
     wrapper.vm.$on('listenForm', stub);
 
     wrapper.vm.listenForm();
-  
-    //it's very strange, because this.showAdding have to change from true/false,
-    //but in test case I've got undefined
+
+    // it's very strange, because this.showAdding have to change from true/false,
+    // but in test case I've got undefined
     expect(wrapper.vm.showAdding).toBe(undefined);
     expect(wrapper.vm.showBudgets).toBe(true);
   });
 
+  // it seems, I should test Vuex in the separate files, not in UI
   test('should return budgets from store, positive getBudgets', () => {
     expect(getters.getBudgets.length).toBeGreaterThanOrEqual(0);
   });
