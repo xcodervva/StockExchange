@@ -91,4 +91,66 @@ describe('CreateBudgetForm', () => {
 
     expect(newBudget).toEqual(newBudgetCorrect);
   });
+
+  it('should call saveData and set withoutComma if condition', () => {
+    const stub = jest.fn();
+
+    const limitCorrect = '5613.25';
+
+    stub.mockReturnValue(limitCorrect);
+
+    const fakeSubmitData = {
+      name: 'Test',
+      currency: 'USD',
+      limit: '5613,25'
+    };
+
+    wrapper.setMethods({ saveData: stub });
+
+    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+
+    const submitResult = stub();
+
+    const withoutComma = submitResult;
+
+    expect(withoutComma).toEqual(limitCorrect);
+  });
+
+  it('should call saveData and set withoutComma else condition', () => {
+    const stub = jest.fn();
+
+    const limitCorrect = '5613.25';
+
+    stub.mockReturnValue(limitCorrect);
+
+    const fakeSubmitData = {
+      name: 'Test',
+      currency: 'USD',
+      limit: '5613.25'
+    };
+
+    wrapper.setMethods({ saveData: stub });
+
+    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+
+    const submitResult = stub();
+
+    const withoutComma = submitResult;
+
+    expect(withoutComma).toEqual(limitCorrect);
+  });
+
+  it('should call saveData and emit saveData', () => {
+    const stub = jest.fn();
+
+    wrapper.setMethods({ saveData: stub });
+
+    wrapper.find('.ok').trigger('submit');
+
+    stub();
+
+    wrapper.vm.$emit('saveData', stub);
+
+    expect(stub).toBeCalled();
+  });
 });

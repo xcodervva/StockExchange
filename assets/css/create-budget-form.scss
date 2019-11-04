@@ -108,7 +108,7 @@
 
         position: absolute;
 
-        z-index: 1;
+        z-index: -1;
         &__all {
           &_row {
 
@@ -128,6 +128,9 @@
             transition: opacity 0.2s ease-in-out;
           }
         }
+      }
+      .pseudooptions.hidden {
+        z-index: 1;
       }
     }
     &_limit {

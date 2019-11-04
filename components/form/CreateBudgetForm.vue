@@ -10,7 +10,7 @@
         .dropdown
           input.dropdown__input(placeholder="Choose your currency" v-model="selectedCurrency" name="currency")
           .dropdown__chevron(@click="changePseudooptions" :class="{transformed: openPseudooptions}")
-        .pseudooptions
+        .pseudooptions(:class="{hidden: openPseudooptions}")
           .pseudooptions__all(v-for="(currency, i) in currencyArray" :key="i")
             .pseudooptions__all_row(@click="addNewBudget(i)" :class="{'row-trans': openPseudooptions}") {{ currency }}
       .form-budget__adding_limit
@@ -49,7 +49,6 @@ export default {
       this.openPseudooptions = !this.openPseudooptions;
     },
     cancel() {
-      this.showAdding = !this.showAdding;
       this.$emit('cancel', this.closeForm);
     },
     saveData(e) {
@@ -60,14 +59,17 @@ export default {
       } else {
         withoutComma = e.target.limit.value;
       }
+
       const newBudget = {
         name: e.target.name.value,
         currency: e.target.currency.value,
         limit: Number(withoutComma)
       };
-      this.showAdding = !this.showAdding;
+
       this.$emit('saveData', this.closeForm);
+
       this.setBudget(newBudget);
+
       this.setCurrencies();
     }
   }
