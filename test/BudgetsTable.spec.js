@@ -49,4 +49,22 @@ describe('BudgetsTable', () => {
 
     expect(wrapper.find(_id).exists()).toBe(false);
   });
+
+  it('should call router and page not exists yet', () => {
+    const $router = {
+      push: jest.fn()
+    };
+
+    const wrapper = mountWithPlugins(BudgetsTable, {
+      store,
+      localVue,
+      router
+    });
+
+    $router.push('/budgets/0');
+
+    const routerFullPath = wrapper.vm.$router.history.current.fullPath;
+
+    expect(routerFullPath).toEqual('/budgets/0');
+  });
 });
