@@ -1,10 +1,17 @@
 import { shallowMount, createLocalVue } from '@vue/test-utils';
+import Vue from 'vue';
 import Vuex from 'vuex';
+import Router from 'vue-router';
 import BudgetsTable from '@/components/budgetsTable/BudgetsTable.vue';
+import _id from '@/pages/budgets/_id.vue';
 import createStoreConfig from './create-store-config';
+import { mountWithPlugins } from './mountWithPlugins';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);
+
+Vue.use(Router);
+const router = new Router({});
 
 describe('BudgetsTable', () => {
   let store;
@@ -33,5 +40,13 @@ describe('BudgetsTable', () => {
     wrapper.find('.erase').trigger('click');
 
     expect(wrapper.vm.erase).toBeCalled();
+  });
+
+  it('should call router and page not exists yet', () => {
+    const wrapper = mountWithPlugins(BudgetsTable, { store, localVue, router });
+
+    router.push('/budgets/0');
+
+    expect(wrapper.find(_id).exists()).toBe(false);
   });
 });
