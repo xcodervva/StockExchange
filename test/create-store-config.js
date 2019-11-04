@@ -5,12 +5,22 @@ import * as mutations from '../store/mutations';
 
 export default function createStoreConfig() {
   const state = {
-    USD: new Decimal(0.0).toFixed(2),
-    EURO: new Decimal(0.0).toFixed(2),
-    GBP: new Decimal(0.0).toFixed(2),
-    RUB: new Decimal(0.0).toFixed(2),
-    HRV: new Decimal(0.0).toFixed(2),
-    budgets: [],
+    USD: new Decimal(1.11).toFixed(2),
+    EURO: new Decimal(1.0).toFixed(2),
+    GBP: new Decimal(0.86).toFixed(2),
+    RUB: new Decimal(71.08).toFixed(2),
+    HRV: new Decimal(28.16).toFixed(2),
+    budgets: [
+      {
+        avgSumm: '0.00',
+        currency: 'USD',
+        limit: '6543.00',
+        maxSumm: '0.00',
+        minSumm: '0.00',
+        name: 'games',
+        remBudget: '0.00'
+      }
+    ],
     currentBudgetId: 0,
     currentTransactions: [],
     recalcTransactions: []
