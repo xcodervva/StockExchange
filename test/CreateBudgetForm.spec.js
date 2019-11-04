@@ -21,4 +21,74 @@ describe('CreateBudgetForm', () => {
 
     expect(stub).toBeCalled();
   });
+
+  it('should call saveData with fakeSubmitData', () => {
+    const stub = jest.fn();
+
+    const fakeSubmitData = {
+      name: 'Test',
+      currency: 'USD',
+      limit: 5613
+    };
+
+    wrapper.setMethods({ saveData: stub });
+
+    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+
+    expect(stub).toBeCalled();
+  });
+
+  it('should call saveData and set newBudget', () => {
+    const stub = jest.fn();
+
+    const fakeSubmitData = {
+      name: 'Test',
+      currency: 'USD',
+      limit: 5613
+    };
+
+    wrapper.setMethods({ saveData: stub });
+
+    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+
+    const newBudget = {
+      name: fakeSubmitData.name,
+      currency: fakeSubmitData.currency,
+      limit: fakeSubmitData.limit
+    };
+
+    expect(newBudget).toEqual(fakeSubmitData);
+  });
+
+  it('should call saveData and test if condition', () => {
+    const stub = jest.fn();
+
+    const newBudgetCorrect = {
+      name: 'Test',
+      currency: 'USD',
+      limit: '5613.25'
+    };
+
+    stub.mockReturnValue(newBudgetCorrect);
+
+    const fakeSubmitData = {
+      name: 'Test',
+      currency: 'USD',
+      limit: '5613,25'
+    };
+
+    wrapper.setMethods({ saveData: stub });
+
+    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+
+    const submitResult = stub();
+
+    const newBudget = {
+      name: submitResult.name,
+      currency: submitResult.currency,
+      limit: submitResult.limit
+    };
+
+    expect(newBudget).toEqual(newBudgetCorrect);
+  });
 });
