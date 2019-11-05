@@ -1,5 +1,5 @@
 import * as getters from '../../../store/getters';
-import createStoreConfig from '../../components/create-store-config';
+import createStoreConfig from '../../create-store-config';
 
 describe('test getCurrentBudgetId', () => {
   it('should return currentBudgetId', () => {

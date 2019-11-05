@@ -4,8 +4,8 @@ import Vuex from 'vuex';
 import Router from 'vue-router';
 import BudgetsTable from '@/components/budgetsTable/BudgetsTable.vue';
 import _id from '@/pages/budgets/_id.vue';
-import createStoreConfig from './create-store-config';
-import { mountWithPlugins } from './mountWithPlugins';
+import createStoreConfig from '../create-store-config';
+import { mountWithPlugins } from '../mountWithPlugins';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);

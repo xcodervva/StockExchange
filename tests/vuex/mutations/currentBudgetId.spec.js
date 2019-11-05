@@ -1,5 +1,5 @@
 import * as mutations from '../../../store/mutations';
-import createStoreConfig from '../../components/create-store-config';
+import createStoreConfig from '../../create-store-config';
 
 describe('test currentBudgetId mutation', () => {
   it('should set currentBudgetId', () => {

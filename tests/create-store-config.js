@@ -1,7 +1,7 @@
 import { Decimal } from 'decimal.js';
-import * as actions from '../../store/actions';
-import * as getters from '../../store/getters';
-import * as mutations from '../../store/mutations';
+import * as actions from '../store/actions';
+import * as getters from '../store/getters';
+import * as mutations from '../store/mutations';
 
 export default function createStoreConfig() {
   const state = {

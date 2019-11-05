@@ -1,7 +1,7 @@
 import { shallowMount, createLocalVue } from '@vue/test-utils';
 import Vuex from 'vuex';
 import Budget from '@/components/Budget.vue';
-import createStoreConfig from './create-store-config';
+import createStoreConfig from '../create-store-config';
 
 const localVue = createLocalVue();
 localVue.use(Vuex);

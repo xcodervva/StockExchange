@@ -1,4 +1,4 @@
-import { mountWithPlugins } from './mountWithPlugins';
+import { mountWithPlugins } from '../mountWithPlugins';
 import CreateBudgetForm from '@/components/form/CreateBudgetForm';
 
 describe('CreateBudgetForm', () => {
