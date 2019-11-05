@@ -31,7 +31,13 @@ export default function createStoreConfig() {
       }
     ],
     currentBudgetId: 0,
-    currentTransactions: [],
+    currentTransactions: [
+      {
+        currency: 'RUB',
+        name: 'Buy CounterStrike game',
+        summ: 1254.68
+      }
+    ],
     recalcTransactions: []
   };
 
