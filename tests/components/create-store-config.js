@@ -1,7 +1,7 @@
 import { Decimal } from 'decimal.js';
-import * as actions from '../store/actions';
-import * as getters from '../store/getters';
-import * as mutations from '../store/mutations';
+import * as actions from '../../store/actions';
+import * as getters from '../../store/getters';
+import * as mutations from '../../store/mutations';
 
 export default function createStoreConfig() {
   const state = {
@@ -18,6 +18,15 @@ export default function createStoreConfig() {
         maxSumm: '0.00',
         minSumm: '0.00',
         name: 'games',
+        remBudget: '0.00'
+      },
+      {
+        avgSumm: '0.00',
+        currency: 'EUR',
+        limit: '2289.14',
+        maxSumm: '0.00',
+        minSumm: '0.00',
+        name: 'habbits',
         remBudget: '0.00'
       }
     ],
