@@ -30,7 +30,7 @@ export default function createStoreConfig() {
         remBudget: '0.00'
       }
     ],
-    currentBudgetId: 0,
+    currentBudgetId: 1,
     currentTransactions: [
       {
         currency: 'RUB',
