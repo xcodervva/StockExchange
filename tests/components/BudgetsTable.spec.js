@@ -50,7 +50,7 @@ describe('BudgetsTable', () => {
     expect(wrapper.find(_id).exists()).toBe(false);
   });
 
-  it('should call router and page not exists yet', () => {
+  it('should call router and route to budgetId page', () => {
     const $router = {
       push: jest.fn()
     };
