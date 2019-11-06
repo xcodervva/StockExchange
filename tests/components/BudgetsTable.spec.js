@@ -51,20 +51,18 @@ describe('BudgetsTable', () => {
   });
 
   it('should call router and route to budgetId page', () => {
-    const $router = {
-      push: jest.fn()
-    };
-
     const wrapper = mountWithPlugins(BudgetsTable, {
       store,
       localVue,
       router
     });
 
-    $router.push('/budgets/0');
+    router.push('/budgets/0');
+
+    wrapper.find('.name').trigger('click');
 
     const routerFullPath = wrapper.vm.$router.history.current.fullPath;
 
-    expect(routerFullPath).toEqual('/budgets/0');
+    expect(routerFullPath).toEqual('/budgets/budgets/0');
   });
 });
