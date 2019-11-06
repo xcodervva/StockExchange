@@ -1,4 +1,5 @@
 import { mock3Currencies } from '../helpers/mock3Currencies';
+import { mockHRV } from '../helpers/mockHRV';
 
 describe('test loadCurrencies', () => {
   it('should return 3 currencies: USD, GBP, RUB', () => {
@@ -13,6 +14,16 @@ describe('test loadCurrencies', () => {
     };
 
     const mockFetch = mock3Currencies();
+
+    expect(expectedResult).toEqual(mockFetch);
+  });
+
+  it('should return HRV currency', () => {
+    const expectedResult = {
+      HRV: 28.16
+    };
+
+    const mockFetch = mockHRV();
 
     expect(expectedResult).toEqual(mockFetch);
   });
