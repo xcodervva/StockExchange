@@ -140,7 +140,7 @@ describe('CreateBudgetForm', () => {
     expect(withoutComma).toEqual(limitCorrect);
   });
 
-  it('should call saveData and emit saveData', () => {
+  it('should call saveData and emit emitSaveData', () => {
     const stub = jest.fn();
 
     wrapper.setMethods({ saveData: stub });
@@ -149,7 +149,7 @@ describe('CreateBudgetForm', () => {
 
     stub();
 
-    wrapper.vm.$emit('saveData', stub);
+    wrapper.vm.$emit('emitSaveData', stub);
 
     expect(stub).toBeCalled();
   });

@@ -1,7 +1,7 @@
 <template lang="pug">
   .budget
     .budget__form-wrapper(v-if="showAdding")
-      Form(@saveData="listenForm" @cancel="closeForm")
+      Form(@emitSaveData="listenForm" @cancel="closeForm")
     .budget__table(v-if="showBudgets" :class="{'blur-filter': showAdding}")
       .budget__table_add-budget
         .add-new-budget Add new budget

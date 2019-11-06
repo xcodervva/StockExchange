@@ -66,7 +66,7 @@ export default {
         limit: Number(withoutComma)
       };
 
-      this.$emit('saveData', this.closeForm);
+      this.$emit('emitSaveData', this.closeForm);
 
       this.setBudget(newBudget);
 
