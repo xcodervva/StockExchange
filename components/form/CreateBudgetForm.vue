@@ -52,7 +52,6 @@ export default {
       this.$emit('cancel', this.closeForm);
     },
     saveData(e) {
-      // eslint-disable-next-line
       let withoutComma;
       if (e.target.limit.value.search(',') !== -1) {
         withoutComma = e.target.limit.value.replace(/,/g, '.');

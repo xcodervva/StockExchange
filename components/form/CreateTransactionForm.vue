@@ -56,20 +56,25 @@ export default {
       this.$emit('cancelTransactionForm', this.closeTransactionForm);
     },
     saveTransaction(e) {
-      // eslint-disable-next-line
       let withoutComma;
+      // eslint-disable-next-line
+      console.log('e.target.summ.value = ', e.target.summ.value);
       if (e.target.summ.value.search(',') !== -1) {
         withoutComma = e.target.summ.value.replace(/,/g, '.');
       } else {
         withoutComma = e.target.summ.value;
       }
+
       const newTransactions = {
         name: e.target.name.value,
         currency: e.target.currency.value,
         summ: Number(withoutComma)
       };
+
       this.showAdding = !this.showAdding;
+
       this.$emit('saveTransaction', this.closeTransactionForm);
+
       this.setTransaction(newTransactions);
     }
   }

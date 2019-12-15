@@ -11,10 +11,10 @@ export const calcAvg = arr => {
       .map(item => Number(item.summ))
       .reduce((accumulator, curVal) => accumulator + curVal, 0);
     // eslint-disable-next-line
-    console.log("calcAvg, allSumm = ", allSumm);
+    // console.log("calcAvg, allSumm = ", allSumm);
     const result = allSumm / arr.length;
     // eslint-disable-next-line
-    console.log("calcAvg, result = ", result);
+    // console.log("calcAvg, result = ", result);
     return new Decimal(result).toFixed(2);
   }
   return new Decimal(0.0).toFixed(2);

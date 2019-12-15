@@ -1,11 +1,27 @@
-import { mountWithPlugins } from '../mountWithPlugins';
+import { shallowMount, createLocalVue } from '@vue/test-utils';
+import Vue from 'vue';
+import Vuex from 'vuex';
+import Router from 'vue-router';
+import createStoreConfig from '../../create-store-config';
+import { mountWithPlugins } from '../../mountWithPlugins';
 import CreateBudgetForm from '@/components/form/CreateBudgetForm';
+
+const localVue = createLocalVue();
+localVue.use(Vuex);
+
+Vue.use(Router);
+const router = new Router({});
 
 describe('CreateBudgetForm', () => {
   let wrapper;
 
+  let store;
+
   beforeEach(() => {
-    wrapper = mountWithPlugins(CreateBudgetForm);
+    const storeConfig = createStoreConfig();
+    store = new Vuex.Store(storeConfig);
+
+    wrapper = mountWithPlugins(CreateBudgetForm, { store, router, localVue });
   });
 
   it('should render BudgetsTable', () => {
@@ -92,12 +108,10 @@ describe('CreateBudgetForm', () => {
     expect(newBudget).toEqual(newBudgetCorrect);
   });
 
-  it('should call saveData and set withoutComma if condition', () => {
+  it('should call saveData and set withoutComma if condition', async () => {
     const stub = jest.fn();
 
     const limitCorrect = '5613.25';
-
-    stub.mockReturnValue(limitCorrect);
 
     const fakeSubmitData = {
       name: 'Test',
@@ -107,21 +121,17 @@ describe('CreateBudgetForm', () => {
 
     wrapper.setMethods({ saveData: stub });
 
-    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+    wrapper.find('.form-budget__adding').trigger('submit', { fakeSubmitData });
 
-    const submitResult = stub();
+    await wrapper.vm.$nextTick();
 
-    const withoutComma = submitResult;
-
-    expect(withoutComma).toEqual(limitCorrect);
+    expect(fakeSubmitData.limit).toEqual(limitCorrect);
   });
 
-  it('should call saveData and set withoutComma else condition', () => {
+  it('should call saveData and set withoutComma else condition', async () => {
     const stub = jest.fn();
 
     const limitCorrect = '5613.25';
-
-    stub.mockReturnValue(limitCorrect);
 
     const fakeSubmitData = {
       name: 'Test',
@@ -131,26 +141,22 @@ describe('CreateBudgetForm', () => {
 
     wrapper.setMethods({ saveData: stub });
 
-    wrapper.find('.ok').trigger('submit', fakeSubmitData);
+    wrapper.find('.form-budget__adding').trigger('submit', { fakeSubmitData });
 
-    const submitResult = stub();
+    await wrapper.vm.$nextTick();
 
-    const withoutComma = submitResult;
-
-    expect(withoutComma).toEqual(limitCorrect);
+    expect(fakeSubmitData.limit).toEqual(limitCorrect);
   });
 
-  it('should call saveData and emit emitSaveData', () => {
+  it('should call saveData and emit emitSaveData with this.closeForm = false', () => {
     const stub = jest.fn();
 
     wrapper.setMethods({ saveData: stub });
 
-    wrapper.find('.ok').trigger('submit');
+    wrapper.vm.saveData();
 
-    stub();
+    wrapper.vm.$emit('emitSaveData', false);
 
-    wrapper.vm.$emit('emitSaveData', stub);
-
-    expect(stub).toBeCalled();
+    expect(wrapper.emitted().emitSaveData[0]).toEqual([false]);
   });
 });

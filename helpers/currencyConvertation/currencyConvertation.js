@@ -2,7 +2,7 @@ import { Decimal } from 'decimal.js';
 
 export const converter = (budgetCurrency, transCurrency, rate, transSumm) => {
   // eslint-disable-next-line
-  console.log('rate = ', rate);
+  // console.log('rate = ', rate);
   let convertedSumm;
   if (budgetCurrency === 'RUB') {
     switch (transCurrency) {
