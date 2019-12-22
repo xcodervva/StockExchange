@@ -30,6 +30,7 @@ module.exports = {
   /*
    ** Plugins to load before mounting the App
    */
+  // plugins: [new BundleAnalyzerPlugin()],
   plugins: [],
 
   /*
@@ -65,6 +66,7 @@ module.exports = {
           exclude: /(node_modules)/
         });
       }
-    }
+    },
+    analyze: true
   }
 };
