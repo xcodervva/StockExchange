@@ -2,8 +2,7 @@
 const pkg = require('./package');
 
 module.exports = {
-  mode: 'spa',
-
+  ssr: true,
   /*
    ** Headers of the page
    */

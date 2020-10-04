@@ -13,7 +13,7 @@ module.exports = {
   collectCoverageFrom: [
     '<rootDir>/components/**/*.vue',
     '<rootDir>/pages/**/*.vue',
-    '<rootDir>/store/**/*.js',
+    '<rootDir>//**/*.js',
     '<rootDir>/helpers/**/*.js'
   ]
 };
